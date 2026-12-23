@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>台北一日遊｜Taipei in a Day</title>
+<meta name="claude:search" content="台北一日遊行程網頁，可延伸到三天（市中心、淡水八里、北投士林）。每個時段有多個景點與餐廳可選，地址可開 Google 地圖，每段路有交通建議，依人數試算花費並提醒公休日，可輸入地址在 Google 地圖查看，並依目前所在位置推薦下一站，也有多組現成路線可選。">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main>
+<h1>🏮 台北一日遊</h1>
+<p class="sub">第一次來台灣？每個時段都有幾個選擇，挑你喜歡的就好。想多玩幾天，可以延伸到淡水、北投。</p>
+
+<h2 id="s-time">⏱ 我今天只有這些時間</h2>
+<div class="box" id="ftBox">
+  <div class="row"><label class="lab" for="ftA">從</label><input id="ftA" type="time" value="14:00" style="width:auto"><label class="lab" for="ftB">到</label><input id="ftB" type="time" value="20:00" style="width:auto"></div>
+  <label for="ftArea">想去哪一區</label><select id="ftArea"><option value="0">市中心</option><option value="1">淡水・八里</option><option value="2">北投・士林</option></select>
+  <label for="ftFrom">現在從哪裡出發</label><select id="ftFrom"></select>
+  <button class="go" id="ftGo" type="button">幫我排行程</button>
+  <div id="ftOut" aria-live="polite"></div>
+</div>
+
+<h2 id="s-explore">✨ 台北探索靈感</h2>
+<div class="row" id="exTabs"></div>
+<div class="exg" id="exList"></div>
+
+<h2 id="s-set">① 先設定人數、天數與交通</h2>
+<div class="row">
+  <span class="lab">人數</span>
+  <button class="step" id="minus" aria-label="減少">−</button><b id="nTxt">2</b><button class="step" id="plus" aria-label="增加">+</button>
+</div>
+<div class="row" id="daysRow"><span class="lab">天數</span></div>
+<div class="row" id="modeRow"><span class="lab">交通</span></div>
+<div class="row"><span class="lab">日期</span><input id="tDate" type="date" style="width:auto" aria-label="出發日期"><span class="hint">選填：填了會提醒公休日與票價調整</span></div>
+
+<h2 id="s-plan">② 行程（每個時段點選一個）</h2>
+<div class="row" id="dayTabs"></div>
+<div class="row" id="presets"></div>
+<div class="row" id="tags"></div>
+<div id="stops"></div>
+<div class="sum" id="sum"></div>
+<p class="hint">價格為約略估計，實際以現場為準。計程車以每車最多 4 人計算；交通時間與費用依兩地直線距離推算，僅供參考，出發前請再用地圖 App 確認。</p>
+
+<h2>③ 小提醒</h2>
+<div class="box"><ul class="tips">
+<li>捷運單程票價 NT$20 起，依距離計價；<b>悠遊卡</b>可搭捷運、公車、YouBike，也能在便利商店使用。</li>
+<li>中正紀念堂的儀隊活動改為每天整點 09:00–17:00 在民主大道舉行（下雨不舉行），已不是大廳內的衛兵交接。</li>
+<li>台北 101 觀景台目前 NT$600，預計 2027 年 1 月中旬起調為 NT$800，出發前請看官網。</li>
+<li>北投溫泉博物館整修中（預計到 2027 年 10 月前後），新北投改走地熱谷、北投公園、梅庭一帶。</li>
+<li>多數景點週一公休：阜杭豆漿、故宮、地熱谷、士林官邸正房、梅庭等；紅毛城是每月第一個週一公休。</li>
+<li>計程車 2027 年 4 月 1 日起起跳價預計調為 NT$100，夜間加成也會調高。</li>
+<li>下雨備案：切換上方「☔ 雨天室內」篩選，會把室內景點標出來。</li>
+<li>夜市多收現金，建議帶 NT$500 以上的零錢。吃素的話，台灣蔬食店很多，可以在 Google 地圖搜尋「蔬食」。</li>
+</ul></div>
+
+<h2 id="s-map">④ 查地圖（輸入地址或店名）</h2>
+<div class="box">
+  <label style="margin-top:0" for="qFrom">起點（可留空）</label>
+  <input id="qFrom" list="spotList" placeholder="例如：台北車站，或貼上住宿地址">
+  <label for="qTo">地點或終點</label>
+  <input id="qTo" list="spotList" placeholder="例如：寧夏夜市，或輸入完整地址">
+  <datalist id="spotList"></datalist>
+  <div class="row" style="margin-top:12px">
+    <button class="go" id="qGo" type="button" style="margin-top:0">用 Google 地圖查看</button>
+  </div>
+  <p class="hint">只填「地點」會顯示位置；兩格都填會顯示路線。</p>
+</div>
+
+<h2 id="s-near">⑤ 我現在在這裡，下一站去哪？</h2>
+<div class="box" id="nearSec">
+  <label style="margin-top:0" for="here">我現在在</label>
+  <select id="here"></select>
+  <div id="near" style="margin-top:12px"></div>
+  <p class="hint">依距離由近到遠推薦，並建議怎麼去。也可以在上面行程裡按「📍 我在這裡」。</p>
+</div>
+
+<div class="lb" id="lb" hidden><img id="lbImg" alt=""></div>
+
+</main>
+<nav class="tabbar" aria-label="快速選單"><a href="#s-time"><b>⏱</b>快速排</a><a href="#s-explore"><b>✨</b>探索</a><a href="#s-set"><b>⚙️</b>設定</a><a href="#s-plan"><b>🗓</b>行程</a><a href="#s-map"><b>🗺</b>地圖</a><a href="#s-near"><b>📍</b>附近</a></nav>
+
+
+<script src="script.js"></script>
+</body>
+</html>
